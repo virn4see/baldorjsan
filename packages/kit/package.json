@@ -1,0 +1,33 @@
+{
+  "name": "@catbyte/kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "./src/gsap.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./three": "./src/three/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@gsap/react": "2.1.2",
+    "@react-three/fiber": "9.8.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.29",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "6.0.3"
+  }
+}

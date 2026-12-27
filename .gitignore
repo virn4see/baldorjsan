@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets and local settings
+.env*
+.vercel
+.claude
+
+# local admin database and uploads
+.data
+
+.DS_Store
+*.log

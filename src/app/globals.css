@@ -1,0 +1,426 @@
+/*
+ * Балдорж сан: design tokens and base styles (Tailwind CSS 4, CSS-first).
+ * Colours: Teal, Oxblood. A light teal ground behind the hero with oxblood type and buttons, white paper,
+ * and an oxblood footer. Below the hero the home sections alternate: a lighter teal band, then white.
+ * The emblem is always the brown of baldorjsan.vercel.app. "Ground" is the strong field behind the hero and
+ * the footer: light in one, dark in the other, so whatever sits on it uses the on-ground colours, never white.
+ * Two families: serif (Noto Serif Display for headlines, Noto Serif for small headings and article text) and
+ * Inter for everything else. The only italic is Ts. Baldorj's quote.
+ */
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-paper: #ffffff;
+  --color-card: #e9f1f0;
+  --color-band: #d6e7e6; /* every other home section, between the white ones */
+  --color-ink: #121414;
+  --color-muted: #4f5a59;
+  --color-line: #cbd8d6;
+  --color-ground: #b2cfce;
+  --color-ground-2: #98bab9;
+  --color-ground-3: #7fa3a2;
+  --color-on-ground: #2b0705;
+  --color-on-ground-2: #5b2320;
+  --color-on-ground-strong: #1d0403;
+  --color-accent: #6b0100;
+  --color-accent-ink: #6b0100;
+  --color-accent-soft: #6b0100; /* the accent on the ground */
+  --color-cta: #6b0100; /* the filled button on the ground */
+  --color-on-cta: #ffffff;
+  --color-logo: #5c2010;
+  --color-logo-plate: transparent; /* inside the emblem's oval on the ground; cream on the dark footer */
+  /* charts: one colour, so no legend is needed */
+  --color-bar: #1f2e30;
+  --color-bar-2: #7f9b99; /* the part that is not counted */
+
+  --font-display: var(--font-noto-display), var(--font-noto-serif), Georgia, serif;
+  --font-serif: var(--font-noto-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(2rem, 1.5rem + 1.9vw, 3rem);
+  --text-2xl--line-height: 1.12;
+  --text-section: clamp(1.75rem, 1.3rem + 1.2vw, 2.4rem); /* every home section heading below the hero */
+  --text-section--line-height: 1.12;
+  --text-3xl: clamp(2.4rem, 1.5rem + 3.4vw, 4.4rem);
+  --text-3xl--line-height: 1.06;
+  --text-mega: clamp(3.4rem, 1rem + 10vw, 11rem);
+  --text-mega--line-height: 0.98;
+
+  --tracking-tight: -0.012em;
+  --tracking-tighter: -0.02em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --spacing-header: 5rem;
+  --container-site: 84rem;
+}
+
+/* Read by the halftone portrait, not by any class: its two inks, and how the photo under it blends. */
+:root {
+  --halftone-dot: #560805;
+  --halftone-dot-2: #2b737c;
+  --portrait-blend: multiply;
+}
+
+/* The footer is the second ground: oxblood under the light teal of the hero. */
+[data-footer] {
+  --color-ground: #460504;
+  --color-ground-2: #611614;
+  --color-ground-3: #8f403b;
+  --color-on-ground: #f7e9e5;
+  --color-on-ground-2: #dbb5b0;
+  --color-on-ground-strong: #ffffff;
+  --color-accent-soft: #b2cfce;
+  --color-logo-plate: #f6f3ee;
+}
+
+@layer base {
+  /* fluid root, anchored to rem (WCAG F94) */
+  html {
+    font-size: clamp(100%, calc(0.875rem + 0.2083vw), 112.5%);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--spacing-header) + 1.5rem);
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    /* Mongolian sentence case needs 0.95 or more (Й, Ё, descenders) */
+    line-height: 1.1;
+  }
+
+  /* The display cut is too thin for small headings */
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+/* The award sections and the home sections below the hero: closer together, held apart by a rule or a band */
+@utility section-tight {
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+@utility ui {
+  font-family: var(--font-sans);
+}
+
+@utility tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .btn:hover {
+    background: color-mix(in srgb, var(--color-accent) 80%, #000);
+    border-color: transparent;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  [data-theme="ground"] .btn,
+  html[data-hero="on"]:not(.menu-open) .hdr .btn {
+    background: var(--color-cta);
+    border-color: var(--color-cta);
+    color: var(--color-on-cta);
+  }
+
+  [data-theme="ground"] .btn:hover,
+  html[data-hero="on"]:not(.menu-open) .hdr .btn:hover {
+    background: color-mix(in srgb, var(--color-cta) 84%, #000);
+    border-color: transparent;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-card);
+    border-color: var(--color-muted);
+  }
+
+  [data-theme="ground"] .btn-ghost {
+    background: transparent;
+    color: var(--color-on-ground);
+    border-color: var(--color-ground-3);
+  }
+
+  [data-theme="ground"] .btn-ghost:hover {
+    background: var(--color-ground-2);
+    border-color: var(--color-on-ground-2);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-accent);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .more svg {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .more:hover svg {
+    transform: translateX(3px);
+  }
+
+  [data-theme="ground"] .more {
+    color: var(--color-accent-soft);
+  }
+
+  /* A teal band section: its rules a step darker so they still show, and anything card-coloured inside it white. */
+  [data-band] {
+    background-color: var(--color-band);
+    --color-line: #b3cbca;
+    --color-card: var(--color-paper);
+  }
+
+  .archival {
+    filter: grayscale(1) contrast(1.04);
+  }
+
+  .todo {
+    border-left: 3px solid var(--color-accent);
+    padding: 0.9rem 1.1rem;
+    background: color-mix(in srgb, var(--color-accent) 6%, var(--color-card));
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .prose-mn {
+    max-width: 66ch;
+    font-family: var(--font-serif);
+    line-height: 1.75;
+  }
+
+  .prose-mn > * + * {
+    margin-top: 1.1em;
+  }
+
+  .prose-mn h2 {
+    font-size: var(--text-xl);
+    margin-top: 2em;
+  }
+
+  .prose-mn h3 {
+    font-size: var(--text-lg);
+    margin-top: 1.8em;
+  }
+
+  .prose-mn ul,
+  .prose-mn ol {
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  .prose-mn ol {
+    list-style: decimal;
+  }
+
+  .prose-mn li + li,
+  .prose-mn ul ul {
+    margin-top: 0.45em;
+  }
+
+  /* SplitText line mask that keeps Й, Ё and descenders (docs/research gap note) */
+  .line-mask {
+    overflow: visible !important;
+    clip-path: inset(-0.3em -0.5em);
+  }
+
+  /* Halftone canvas fades in over the real <img> once its first frame is drawn */
+  .halftone [data-scene] {
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+
+  .halftone [data-scene="ready"] {
+    opacity: 1;
+  }
+
+  .clamp-2,
+  .clamp-3,
+  .clamp-4 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .clamp-2 {
+    -webkit-line-clamp: 2;
+  }
+
+  .clamp-3 {
+    -webkit-line-clamp: 3;
+  }
+
+  .clamp-4 {
+    -webkit-line-clamp: 4;
+  }
+
+  /* Whole card clickable through its title link */
+  .stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* On the ground: the emblem gets its plate, and focus rings a colour that shows. */
+[data-theme="ground"],
+html[data-hero="on"]:not(.menu-open) .hdr {
+  --emblem-plate: var(--color-logo-plate);
+}
+
+[data-theme="ground"] :focus-visible,
+html[data-hero="on"]:not(.menu-open) .hdr :focus-visible {
+  outline-color: var(--color-on-ground);
+}
+
+/* Header over the home hero: transparent, in the ground's ink. The hero sets html[data-hero="on"]. */
+html[data-hero="on"]:not(.menu-open) .hdr {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-on-ground);
+  backdrop-filter: none;
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+/* A backdrop filter makes the header the containing block of the fixed menu panel, which then shrinks to its padding. */
+html.menu-open .hdr {
+  backdrop-filter: none;
+  background: var(--color-paper);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Still over the hero but scrolled: a solid bar so the hero copy never runs under the links */
+html[data-hero="on"]:not(.menu-open) .hdr[data-scrolled] {
+  background: color-mix(in srgb, var(--color-ground) 92%, transparent);
+  border-color: var(--color-ground-2);
+  backdrop-filter: blur(12px);
+}
